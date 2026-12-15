@@ -1,0 +1,11 @@
+{
+  "name": "project-lifecycle",
+  "owner": { "name": "project-lifecycle contributors" },
+  "plugins": [
+    {
+      "name": "project-lifecycle",
+      "source": "./",
+      "description": "Run large software and AI projects end to end: spec, build, test, go-live and adoption, with a deliverable and an approval gate at every phase."
+    }
+  ]
+}

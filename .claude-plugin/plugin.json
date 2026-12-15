@@ -1,0 +1,15 @@
+{
+  "name": "project-lifecycle",
+  "version": "1.0.0",
+  "description": "Run large software and AI projects end to end: spec, build, test, go-live and adoption, with a deliverable and an approval gate at every phase.",
+  "license": "MIT",
+  "keywords": [
+    "project-management",
+    "lifecycle",
+    "specification",
+    "ai-agents",
+    "go-live",
+    "skills"
+  ],
+  "icon": ".claude-plugin/icon.png"
+}

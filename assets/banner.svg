@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1426"/>
+      <stop offset="1" stop-color="#0f3d3a"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#5eead4"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect width="1280" height="420" fill="url(#grid)"/>
+  <text x="80" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#5eead4" letter-spacing="2">CLAUDE SKILL</text>
+  <text x="80" y="186" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#ffffff">project-lifecycle</text>
+  <text x="80" y="234" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#cbd5e1">Ship big projects like a pro: one deliverable and one approval gate per phase.</text>
+  <line x1="120" y1="322" x2="1160" y2="322" stroke="url(#line)" stroke-width="3"/>
+  <g font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <g transform="translate(120,322)"><circle r="22" fill="#0b1426" stroke="#2dd4bf" stroke-width="3"/><text y="8" font-size="20" font-weight="700" fill="#ffffff">1</text><text y="60" font-size="18" fill="#e2e8f0">Spec</text></g>
+    <g transform="translate(328,322)"><circle r="22" fill="#0b1426" stroke="#2dd4bf" stroke-width="3"/><text y="8" font-size="20" font-weight="700" fill="#ffffff">2</text><text y="60" font-size="18" fill="#e2e8f0">Build</text></g>
+    <g transform="translate(536,322)"><circle r="22" fill="#0b1426" stroke="#2dd4bf" stroke-width="3"/><text y="8" font-size="20" font-weight="700" fill="#ffffff">3</text><text y="60" font-size="18" fill="#e2e8f0">Test</text></g>
+    <g transform="translate(744,322)"><circle r="22" fill="#0b1426" stroke="#2dd4bf" stroke-width="3"/><text y="8" font-size="20" font-weight="700" fill="#ffffff">4</text><text y="60" font-size="18" fill="#e2e8f0">Prepare</text></g>
+    <g transform="translate(952,322)"><circle r="22" fill="#0b1426" stroke="#2dd4bf" stroke-width="3"/><text y="8" font-size="20" font-weight="700" fill="#ffffff">5</text><text y="60" font-size="18" fill="#e2e8f0">Go live</text></g>
+    <g transform="translate(1160,322)"><circle r="22" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="3"/><text y="8" font-size="20" font-weight="700" fill="#0b1426">6</text><text y="60" font-size="18" fill="#e2e8f0">Adopt</text></g>
+  </g>
+</svg>
