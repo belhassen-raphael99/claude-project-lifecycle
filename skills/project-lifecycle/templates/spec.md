@@ -1,9 +1,12 @@
 # Specification
 
-## 1. SMART goals and KPIs
+Whole-project view. The detail lives in `02-tech-spec.md`, `modules/<module>/` and `integrations/`.
 
-| Goal | KPI | Current value | Target | Date |
-|---|---|---|---|---|
+## 1. SMART goals and KPIs
+The KPI is the client's business result, not the quality of the product.
+
+| Goal | KPI | Current value | Target | Date | How it is measured |
+|---|---|---|---|---|---|
 
 ## 2. Does it need AI?
 
@@ -21,25 +24,47 @@ Decision:
 |---|---|---|---|
 
 ## 4. HLD: main processes
+One flow per process, from trigger to result, with who acts at each step.
 
-## 5. DD: detail
+## 5. Modules
 
-### Entities and tables
+| Code | Module | Process served | Priority (Must / Important / Nice to have) | Release | Depends on |
+|---|---|---|---|---|---|
 
-### Permissions (who sees and changes what)
+### Roles and permissions
 
-### Business rules
+| Role | Module | Sees | Creates and changes | Approves | Never |
+|---|---|---|---|---|---|
 
-### Interfaces with other systems
+### Rules common to all modules
+IDs: `ALL-R1`.
 
-### Reports
+### External systems
 
-### Screens
+| System | Purpose | Modules | Spec file |
+|---|---|---|---|
 
-### AI features
-For each one: data sent to the model, allowed tools, human approval, non-AI fallback.
+## 6. Non-functional requirements
+A number always goes with a precise action and a volume: "the monthly sales report, on 50,000 orders, opens in under 3 s", never "the system is fast".
 
-## 6. SOW
+| ID | Subject | Requirement | Condition (action, volume, device) | How it is tested |
+|---|---|---|---|---|
+| NFR-1 | Performance | | | |
+| NFR-2 | Volume after one year | | | |
+| NFR-3 | Security | Target level of a recognised standard (for example OWASP ASVS) | | |
+| NFR-4 | Privacy | Applicable law, retention, location | | |
+| NFR-5 | Availability, accepted data loss, recovery time | | | |
+| NFR-6 | Accessibility | Target level (for example WCAG 2.2 AA) | | |
+| NFR-7 | Languages, reading direction, currencies, time zone | | | |
+| NFR-8 | Devices and browsers | | | |
+| NFR-9 | Monthly running cost | | | |
+
+## 7. Glossary
+
+| Term | Meaning for this client |
+|---|---|
+
+## 8. SOW
 
 ### Included
 
@@ -50,4 +75,7 @@ For each one: data sent to the model, allowed tools, human approval, non-AI fall
 | Item | Owner | Date |
 |---|---|---|
 
-## 7. Assumptions to confirm
+## 9. Client review
+
+| Round | Date | Document | Comments | Approved by, on |
+|---|---|---|---|---|

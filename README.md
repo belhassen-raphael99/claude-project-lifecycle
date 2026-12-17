@@ -29,14 +29,29 @@ This skill brings back the classic project lifecycle used on enterprise IT proje
 
 | # | Phase | What Claude does | Deliverable |
 |---|---|---|---|
-| 1 | **Initiation and specification** | Captures the need in the client's words, maps stakeholders, checks feasibility, sets SMART goals and KPIs, asks whether AI is even needed, chooses off-the-shelf or custom, writes HLD then DD, fixes the scope | `01-brief.md`, `02-spec.md` |
-| 2 | **Build** | Work plan with dependencies, milestones and critical path. Builds data and permissions first, then server logic, then screens, then AI last | `03-work-plan.md` + code |
-| 3 | **Testing** | Delivery tests against the spec, user acceptance tests (UAT), go-live threshold, AI evaluation set | `04-test-plan.md` |
+| 1 | **Initiation and specification** | Captures the need in the client's words, maps stakeholders, checks feasibility, sets SMART goals and KPIs, asks whether AI is even needed, chooses off-the-shelf or custom, fixes the scope, then specifies everything: HLD, technical spec, and the detail (DD) of each module | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
+| 2 | **Build** | Work plan with dependencies, milestones, critical path and scored risks. Starts a module only when its spec is ready. Builds data and permissions first, then server logic, then screens, then AI last | `03-work-plan.md` + code |
+| 3 | **Testing** | Delivery tests linked to each requirement of the spec, user acceptance tests (UAT), go-live threshold, AI evaluation set | `04-test-plan.md` |
 | 4 | **Go-live preparation** | Data cleansing and migration, training, cutover plan, rollback plan, business continuity | `05-go-live.md` |
 | 5 | **Go-live** | Runs the cutover step by step and stops at the first rollback criterion | Checked `05-go-live.md` |
 | 6 | **Hypercare and adoption** | Measures real usage against the KPIs, fixes pain points, writes lessons learned | `06-lessons.md` |
 
 Across all phases: an approval gate at the end of each one, a scope-change log checked against the SOW, and a planned-vs-actual checkpoint a quarter of the way through the build.
+
+## A spec the builder can execute
+
+During the build, nobody should have to invent a delay, an error message or a rule. Phase 1 therefore goes down to the detail:
+
+- **Features**: steps, states, business rules with their numbers, edge cases, acceptance criteria.
+- **Screens**: fields, validation, every state (empty, loading, error, partial, ideal) and the exact texts.
+- **Automations and agents**: schedule and time zone, reminders, human approval and its expiry, failures, kill switch.
+- **External systems**: access, data exchanged, limits, cost, what happens when they are down.
+- **Technical spec**: exact versions, how the parts connect, data model down to the column, where each secret lives.
+- **Texts**: emails, messages and legal wording, written before the code.
+
+Claude then hunts the gaps and turns each one into a short question with a recommendation. A module enters the build only when it passes the **definition of ready**: spec complete, no open question, your approval. If something is still missing during the build, Claude stops that part, asks, updates the spec, then codes.
+
+Depth follows risk: what does not apply is marked N/A, with the reason. On projects longer than about three months, the detail is written release by release, so it does not age before it is built.
 
 ## Built-in rules for AI projects
 
@@ -88,13 +103,21 @@ Claude creates `docs/project/STATUS.md`, starts phase 1, and asks you the questi
 
 ```text
 docs/project/
-├── STATUS.md          current phase, approval gates, checkpoints
-├── 01-brief.md        initiation, stakeholders, feasibility
-├── 02-spec.md         goals, KPIs, AI or not, gap analysis, HLD, DD, SOW
+├── STATUS.md          current phase, approval gates, modules ready to build
+├── 01-brief.md        initiation, need translated, stakeholders, feasibility
+├── 02-spec.md         goals, KPIs, AI or not, gap analysis, HLD, modules, NFRs, SOW
+├── 02-tech-spec.md    stack, components, data model, access rules, secrets, threats
+├── decisions.md       open questions and decisions
+├── integrations/      one file per external system
+├── modules/<module>/  the DD, module by module
+│   ├── features.md    behaviour, states, rules, edge cases, acceptance criteria
+│   ├── screens.md     fields, validation, states, texts
+│   ├── automations.md schedule, approval and expiry, failures, kill switch
+│   └── content.md     messages, legal wording
 ├── changes.md         scope changes and their impact
-├── 03-work-plan.md    tasks, dependencies, milestones, critical path, sprints
+├── 03-work-plan.md    tasks, dependencies, milestones, critical path, sprints, risks
 ├── evals.md           AI evaluation set
-├── 04-test-plan.md    delivery tests, UAT, go-live threshold
+├── 04-test-plan.md    tests linked to each requirement, UAT, go-live threshold
 ├── 05-go-live.md      migration, training, cutover, rollback, BCP
 └── 06-lessons.md      KPIs vs results, lessons learned
 ```
@@ -103,7 +126,7 @@ docs/project/
 
 **Is it only for AI projects?** No. The lifecycle works for any large software project. The AI rules simply switch on when the project has AI features.
 
-**Does it slow me down?** On day one, a little. Over the project, it saves the weeks you lose rebuilding the wrong thing.
+**Does it slow me down?** At the start, yes: phase 1 is longer, because the detail is settled there. Over the project, it saves the weeks you lose rebuilding the wrong thing.
 
 **Which language does it write in?** Yours. Deliverables follow the language of the conversation.
 
