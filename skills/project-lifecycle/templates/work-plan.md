@@ -1,9 +1,10 @@
 # Work plan
 
 ## Tasks
+Mark every task that depends on the client in the Owner column, with its date.
 
-| ID | Task | Duration | Depends on | Owner | Critical path |
-|---|---|---|---|---|---|
+| ID | Task | Spec IDs | Success criterion | Duration | Depends on | Owner (CLIENT if theirs) | Critical path |
+|---|---|---|---|---|---|---|---|
 
 ## Milestones
 
@@ -12,15 +13,13 @@
 
 ## Sprints
 
-| Sprint | Dates | Process delivered end to end |
-|---|---|---|
+| Sprint | Dates | Module | Process delivered end to end |
+|---|---|---|---|
 
-## Environments
+Environments: see `02-tech-spec.md`.
 
-| Environment | URL / location | Data |
-|---|---|---|
-| Development | | Fake |
-| QA | | Anonymised copy |
-| Production | | Real |
+## Risks
+Severity and likelihood from 1 to 5; score = severity × likelihood. Prepare a response for the 4 or 5 highest.
 
-## Risks and plan B
+| Risk | Severity | Likelihood | Score | Prevention | Plan B | Owner |
+|---|---|---|---|---|---|---|

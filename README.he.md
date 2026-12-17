@@ -31,14 +31,29 @@
 
 | # | שלב | מה Claude עושה | תוצר |
 |---|---|---|---|
-| 1 | **ייזום ואפיון** | מבין את הצורך במילים של הלקוח, ממפה בעלי עניין, בודק היתכנות, קובע יעדי SMART ו-KPI, בודק אם בכלל צריך AI, בוחר בין תוכנת מדף לפיתוח, כותב HLD ואז DD, וקובע את התכולה | `01-brief.md`, `02-spec.md` |
-| 2 | **בנייה** | תוכנית עבודה עם תלויות, אבני דרך ונתיב קריטי. בונה קודם נתונים והרשאות, אחר כך לוגיקה בצד השרת, אחר כך מסכים, ו-AI אחרון | `03-work-plan.md` + קוד |
-| 3 | **בדיקות** | בדיקות מסירה מול האפיון, בדיקות קבלה (UAT), סף לעלייה לאוויר, סט בדיקות ל-AI | `04-test-plan.md` |
+| 1 | **ייזום ואפיון** | מבין את הצורך במילים של הלקוח, ממפה בעלי עניין, בודק היתכנות, קובע יעדי SMART ו-KPI, בודק אם בכלל צריך AI, בוחר בין תוכנת מדף לפיתוח, קובע את התכולה, ואז מאפיין הכול: HLD, אפיון טכני ואפיון מפורט (DD) לכל מודול | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
+| 2 | **בנייה** | תוכנית עבודה עם תלויות, אבני דרך, נתיב קריטי ודירוג סיכונים. מתחיל מודול רק כשהאפיון שלו מוכן. בונה קודם נתונים והרשאות, אחר כך לוגיקה בצד השרת, אחר כך מסכים, ו-AI אחרון | `03-work-plan.md` + קוד |
+| 3 | **בדיקות** | בדיקות מסירה שמקושרות לכל דרישה באפיון, בדיקות קבלה (UAT), סף לעלייה לאוויר, סט בדיקות ל-AI | `04-test-plan.md` |
 | 4 | **הכנה לעלייה לאוויר** | טיוב והסבת נתונים, הדרכות, תוכנית Cutover, תוכנית Rollback, רציפות עסקית | `05-go-live.md` |
 | 5 | **עלייה לאוויר** | מבצע את המעבר שלב אחרי שלב, ועוצר בתנאי ה-Rollback הראשון | `05-go-live.md` מסומן |
 | 6 | **ליווי והטמעה** | מודד שימוש אמיתי מול ה-KPI, מתקן נקודות כאב, כותב הפקת לקחים | `06-lessons.md` |
 
 לאורך כל הדרך: אישור בסוף כל שלב, יומן שינויי תכולה מול ה-SOW, ובקרה של תכנון מול ביצוע ברבע הדרך של הבנייה.
+
+## אפיון שאפשר פשוט לבצע
+
+בזמן הבנייה אף אחד לא אמור להמציא זמן תזכורת, הודעת שגיאה או חוק עסקי. לכן שלב 1 יורד עד הפרטים:
+
+- **פיצ'רים**: צעדים, מצבים, חוקים עסקיים עם המספרים שלהם, מקרי קצה, קריטריוני קבלה.
+- **מסכים**: שדות, בדיקות תקינות, כל המצבים (ריק, טעינה, שגיאה, חלקי, אידיאלי) והטקסטים המדויקים.
+- **אוטומציות וסוכנים**: לוח זמנים ואזור זמן, תזכורות, אישור אנושי ומתי הוא פג, תקלות, מתג עצירה.
+- **מערכות חיצוניות**: גישה, הנתונים שעוברים, מגבלות, עלות, ומה קורה כשהן לא זמינות.
+- **אפיון טכני**: גרסאות מדויקות, איך החלקים מתחברים, מבנה הנתונים עד רמת העמודה, ואיפה נשמר כל סוד.
+- **טקסטים**: מיילים, הודעות ונוסחים משפטיים, כתובים לפני הקוד.
+
+אחר כך Claude מחפש את החורים, והופך כל אחד לשאלה קצרה עם המלצה. מודול נכנס לבנייה רק כשהוא **מוכן**: אפיון מלא, בלי שאלות פתוחות, ועם האישור שלך. אם בכל זאת חסר משהו בזמן הבנייה, Claude עוצר את החלק הזה, שואל, מעדכן את האפיון, ורק אז כותב קוד.
+
+רמת הפירוט נקבעת לפי הסיכון: מה שלא רלוונטי מסומן N/A, עם הסיבה. בפרויקט של יותר משלושה חודשים בערך, הפירוט נכתב גרסה אחרי גרסה, כדי שלא יתיישן לפני שבונים אותו.
 
 ## כללים מובנים לפרויקטי AI
 
@@ -104,13 +119,21 @@ Claude יוצר את `docs/project/STATUS.md`, מתחיל בשלב 1, ושואל
 
 ```text
 docs/project/
-├── STATUS.md          current phase, approval gates, checkpoints
-├── 01-brief.md        initiation, stakeholders, feasibility
-├── 02-spec.md         goals, KPIs, AI or not, gap analysis, HLD, DD, SOW
+├── STATUS.md          current phase, approval gates, modules ready to build
+├── 01-brief.md        initiation, need translated, stakeholders, feasibility
+├── 02-spec.md         goals, KPIs, AI or not, gap analysis, HLD, modules, NFRs, SOW
+├── 02-tech-spec.md    stack, components, data model, access rules, secrets, threats
+├── decisions.md       open questions and decisions
+├── integrations/      one file per external system
+├── modules/<module>/  the DD, module by module
+│   ├── features.md    behaviour, states, rules, edge cases, acceptance criteria
+│   ├── screens.md     fields, validation, states, texts
+│   ├── automations.md schedule, approval and expiry, failures, kill switch
+│   └── content.md     messages, legal wording
 ├── changes.md         scope changes and their impact
-├── 03-work-plan.md    tasks, dependencies, milestones, critical path, sprints
+├── 03-work-plan.md    tasks, dependencies, milestones, critical path, sprints, risks
 ├── evals.md           AI evaluation set
-├── 04-test-plan.md    delivery tests, UAT, go-live threshold
+├── 04-test-plan.md    tests linked to each requirement, UAT, go-live threshold
 ├── 05-go-live.md      migration, training, cutover, rollback, BCP
 └── 06-lessons.md      KPIs vs results, lessons learned
 ```
@@ -121,7 +144,7 @@ docs/project/
 
 **זה רק לפרויקטי AI?** לא. מחזור החיים עובד לכל פרויקט תוכנה גדול. כללי ה-AI נכנסים לפעולה רק כשיש בפרויקט פיצ'רים של AI.
 
-**זה מאט אותי?** ביום הראשון, קצת. לאורך הפרויקט, זה חוסך את השבועות שהולכים על לבנות מחדש את מה שלא היה צריך.
+**זה מאט אותי?** בהתחלה, כן: שלב 1 ארוך יותר, כי שם סוגרים את הפרטים. לאורך הפרויקט, זה חוסך את השבועות שהולכים על לבנות מחדש את מה שלא היה צריך.
 
 **באיזו שפה הוא כותב?** בשפה שלך. התוצרים נכתבים בשפת השיחה.
 
