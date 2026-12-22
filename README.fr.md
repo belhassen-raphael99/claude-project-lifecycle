@@ -29,9 +29,9 @@ Ce skill reprend le cycle de vie classique des projets informatiques en entrepri
 
 | # | Phase | Ce que fait Claude | Livrable |
 |---|---|---|---|
-| 1 | **Initiation et spécification** | Recueille le besoin dans les mots du client, identifie les parties prenantes, vérifie la faisabilité, fixe des objectifs SMART et des KPI, se demande s'il faut de l'IA, choisit entre produit du commerce et développement, fixe le périmètre, puis spécifie tout : HLD, spec technique et détail (DD) de chaque module | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
-| 2 | **Construction** | Plan de travail avec dépendances, jalons, chemin critique et risques notés. Ne démarre un module que si sa spec est prête. Construit d'abord les données et les droits, puis la logique serveur, puis les écrans, et l'IA en dernier | `03-work-plan.md` + code |
-| 3 | **Tests** | Tests de livraison reliés à chaque exigence de la spec, tests d'acceptation (UAT), seuil de mise en ligne, jeu d'évaluation IA | `04-test-plan.md` |
+| 1 | **Initiation et spécification** | Recueille le besoin dans les mots du client, chiffre les problèmes et les bénéfices attendus, identifie les parties prenantes, vérifie la faisabilité, fixe des objectifs SMART et des KPI, se demande s'il faut de l'IA, choisit entre produit du commerce et développement, fixe le périmètre, puis spécifie tout : HLD, spec technique et détail (DD) de chaque module | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
+| 2 | **Construction** | Plan de travail appuyé sur des hypothèses écrites, avec dépendances, jalons, chemin critique et risques notés. Ne démarre un module que si sa spec est prête. Construit d'abord les données et les droits, puis la logique serveur, puis les écrans, et l'IA en dernier | `03-work-plan.md` + code |
+| 3 | **Tests** | Tests de livraison reliés à chaque exigence de la spec, scénarios pas à pas pour l'essentiel, tests d'acceptation (UAT), seuil de mise en ligne, jeu d'évaluation IA, décision Go / No Go | `04-test-plan.md` |
 | 4 | **Préparation de la mise en ligne** | Nettoyage et migration des données, formations, plan de bascule, plan de retour arrière, continuité d'activité | `05-go-live.md` |
 | 5 | **Mise en ligne** | Déroule la bascule étape par étape et s'arrête au premier critère de retour arrière | `05-go-live.md` coché |
 | 6 | **Accompagnement et adoption** | Mesure l'usage réel face aux KPI, corrige les irritants, rédige le bilan | `06-lessons.md` |
@@ -104,7 +104,7 @@ Claude crée `docs/project/STATUS.md`, démarre la phase 1 et te pose les questi
 ```text
 docs/project/
 ├── STATUS.md          phase en cours, portes de validation, modules prêts
-├── 01-brief.md        initiation, besoin traduit, parties prenantes, faisabilité
+├── 01-brief.md        besoin traduit, problèmes et bénéfices chiffrés, coût complet, faisabilité
 ├── 02-spec.md         objectifs, KPI, IA ou non, gap analysis, HLD, modules, NFR, SOW
 ├── 02-tech-spec.md    technologies, composants, données, droits, secrets, menaces
 ├── decisions.md       questions ouvertes et décisions
@@ -115,9 +115,9 @@ docs/project/
 │   ├── automations.md horaires, validation et expiration, pannes, arrêt d'urgence
 │   └── content.md     messages, mentions légales
 ├── changes.md         changements de périmètre et leur impact
-├── 03-work-plan.md    tâches, dépendances, jalons, chemin critique, sprints, risques
+├── 03-work-plan.md    hypothèses de travail, tâches, jalons, chemin critique, sprints, risques
 ├── evals.md           jeu d'évaluation IA
-├── 04-test-plan.md    tests reliés à chaque exigence, UAT, seuil de mise en ligne
+├── 04-test-plan.md    cadre de test, scénarios pas à pas, UAT, seuil de mise en ligne, Go / No Go
 ├── 05-go-live.md      migration, formations, bascule, retour arrière, BCP
 └── 06-lessons.md      KPI face aux résultats, bilan
 ```

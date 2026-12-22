@@ -29,9 +29,9 @@ This skill brings back the classic project lifecycle used on enterprise IT proje
 
 | # | Phase | What Claude does | Deliverable |
 |---|---|---|---|
-| 1 | **Initiation and specification** | Captures the need in the client's words, maps stakeholders, checks feasibility, sets SMART goals and KPIs, asks whether AI is even needed, chooses off-the-shelf or custom, fixes the scope, then specifies everything: HLD, technical spec, and the detail (DD) of each module | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
-| 2 | **Build** | Work plan with dependencies, milestones, critical path and scored risks. Starts a module only when its spec is ready. Builds data and permissions first, then server logic, then screens, then AI last | `03-work-plan.md` + code |
-| 3 | **Testing** | Delivery tests linked to each requirement of the spec, user acceptance tests (UAT), go-live threshold, AI evaluation set | `04-test-plan.md` |
+| 1 | **Initiation and specification** | Captures the need in the client's words, costs the problems and the expected benefits, maps stakeholders, checks feasibility, sets SMART goals and KPIs, asks whether AI is even needed, chooses off-the-shelf or custom, fixes the scope, then specifies everything: HLD, technical spec, and the detail (DD) of each module | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
+| 2 | **Build** | Work plan built on written working assumptions, with dependencies, milestones, critical path and scored risks. Starts a module only when its spec is ready. Builds data and permissions first, then server logic, then screens, then AI last | `03-work-plan.md` + code |
+| 3 | **Testing** | Delivery tests linked to each requirement of the spec, step-by-step scenarios for what matters most, user acceptance tests (UAT), go-live threshold, AI evaluation set, Go / No Go decision | `04-test-plan.md` |
 | 4 | **Go-live preparation** | Data cleansing and migration, training, cutover plan, rollback plan, business continuity | `05-go-live.md` |
 | 5 | **Go-live** | Runs the cutover step by step and stops at the first rollback criterion | Checked `05-go-live.md` |
 | 6 | **Hypercare and adoption** | Measures real usage against the KPIs, fixes pain points, writes lessons learned | `06-lessons.md` |
@@ -104,7 +104,7 @@ Claude creates `docs/project/STATUS.md`, starts phase 1, and asks you the questi
 ```text
 docs/project/
 ├── STATUS.md          current phase, approval gates, modules ready to build
-├── 01-brief.md        initiation, need translated, stakeholders, feasibility
+├── 01-brief.md        need translated, problems and benefits in numbers, full cost, feasibility
 ├── 02-spec.md         goals, KPIs, AI or not, gap analysis, HLD, modules, NFRs, SOW
 ├── 02-tech-spec.md    stack, components, data model, access rules, secrets, threats
 ├── decisions.md       open questions and decisions
@@ -115,9 +115,9 @@ docs/project/
 │   ├── automations.md schedule, approval and expiry, failures, kill switch
 │   └── content.md     messages, legal wording
 ├── changes.md         scope changes and their impact
-├── 03-work-plan.md    tasks, dependencies, milestones, critical path, sprints, risks
+├── 03-work-plan.md    working assumptions, tasks, milestones, critical path, sprints, risks
 ├── evals.md           AI evaluation set
-├── 04-test-plan.md    tests linked to each requirement, UAT, go-live threshold
+├── 04-test-plan.md    test frame, step-by-step scenarios, UAT, go-live threshold, Go / No Go
 ├── 05-go-live.md      migration, training, cutover, rollback, BCP
 └── 06-lessons.md      KPIs vs results, lessons learned
 ```

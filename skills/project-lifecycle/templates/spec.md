@@ -27,6 +27,7 @@ Decision:
 One flow per process, from trigger to result, with who acts at each step.
 
 ## 5. Modules
+A feature is one function: one action, one result. A process chains several features. A module groups the processes of one business area. Never list a single feature as a module.
 
 | Code | Module | Process served | Priority (Must / Important / Nice to have) | Release | Depends on |
 |---|---|---|---|---|---|
@@ -76,6 +77,7 @@ A number always goes with a precise action and a volume: "the monthly sales repo
 |---|---|---|
 
 ## 9. Client review
+Approved version: ____ (version or date). Build and tests use this version only.
 
 | Round | Date | Document | Comments | Approved by, on |
 |---|---|---|---|---|
