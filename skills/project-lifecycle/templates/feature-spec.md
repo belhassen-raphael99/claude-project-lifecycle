@@ -1,7 +1,7 @@
 # Features: <module> (<CODE>)
 
 One block per feature. Write "N/A: reason" where a section does not apply; never leave it empty.
-IDs: feature `<CODE>-F1`, rule `<CODE>-R1`, acceptance criterion `<CODE>-F1-AC1`. Never reuse or renumber an ID.
+IDs: feature `<CODE>-F1`, rule `<CODE>-R1`, acceptance criterion `<CODE>-F1-AC1`. Never reuse or renumber an ID: a merged or dropped requirement keeps its line, marked "retired, see <ID>".
 
 ## <CODE>-F1: <feature name>
 
@@ -17,6 +17,8 @@ IDs: feature `<CODE>-F1`, rule `<CODE>-R1`, acceptance criterion `<CODE>-F1-AC1`
 | Screens, automations, integrations, messages | IDs |
 
 ### Behaviour, step by step
+One action per step.
+
 1. The actor does…
 2. The system…
 
@@ -42,7 +44,7 @@ Go through all of them: nothing to show, duplicate, two people at once, stopped 
 |---|---|---|
 
 ### Acceptance criteria
-One behaviour each, in business language. At least one success, one refusal, and the limits of every rule.
+One behaviour each, in business language. At least one success, one refusal, and the limits of every rule. A refusal, or the check of what an action recorded, is a criterion of this feature, not a new feature.
 
 | ID | Given | When | Then | Covers |
 |---|---|---|---|---|

@@ -31,9 +31,9 @@
 
 | # | שלב | מה Claude עושה | תוצר |
 |---|---|---|---|
-| 1 | **ייזום ואפיון** | מבין את הצורך במילים של הלקוח, ממפה בעלי עניין, בודק היתכנות, קובע יעדי SMART ו-KPI, בודק אם בכלל צריך AI, בוחר בין תוכנת מדף לפיתוח, קובע את התכולה, ואז מאפיין הכול: HLD, אפיון טכני ואפיון מפורט (DD) לכל מודול | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
-| 2 | **בנייה** | תוכנית עבודה עם תלויות, אבני דרך, נתיב קריטי ודירוג סיכונים. מתחיל מודול רק כשהאפיון שלו מוכן. בונה קודם נתונים והרשאות, אחר כך לוגיקה בצד השרת, אחר כך מסכים, ו-AI אחרון | `03-work-plan.md` + קוד |
-| 3 | **בדיקות** | בדיקות מסירה שמקושרות לכל דרישה באפיון, בדיקות קבלה (UAT), סף לעלייה לאוויר, סט בדיקות ל-AI | `04-test-plan.md` |
+| 1 | **ייזום ואפיון** | מבין את הצורך במילים של הלקוח, מתמחר את הבעיות ואת התועלות הצפויות, ממפה בעלי עניין, בודק היתכנות, קובע יעדי SMART ו-KPI, בודק אם בכלל צריך AI, בוחר בין תוכנת מדף לפיתוח, קובע את התכולה, ואז מאפיין הכול: HLD, אפיון טכני ואפיון מפורט (DD) לכל מודול | `01-brief.md`, `02-spec.md`, `02-tech-spec.md`, `modules/`, `integrations/` |
+| 2 | **בנייה** | תוכנית עבודה שנשענת על הנחות עבודה כתובות, עם תלויות, אבני דרך, נתיב קריטי ודירוג סיכונים. מתחיל מודול רק כשהאפיון שלו מוכן. בונה קודם נתונים והרשאות, אחר כך לוגיקה בצד השרת, אחר כך מסכים, ו-AI אחרון | `03-work-plan.md` + קוד |
+| 3 | **בדיקות** | בדיקות מסירה שמקושרות לכל דרישה באפיון, תרחישים צעד אחר צעד למה שהכי חשוב, בדיקות קבלה (UAT), סף לעלייה לאוויר, סט בדיקות ל-AI, והחלטת Go / No Go | `04-test-plan.md` |
 | 4 | **הכנה לעלייה לאוויר** | טיוב והסבת נתונים, הדרכות, תוכנית Cutover, תוכנית Rollback, רציפות עסקית | `05-go-live.md` |
 | 5 | **עלייה לאוויר** | מבצע את המעבר שלב אחרי שלב, ועוצר בתנאי ה-Rollback הראשון | `05-go-live.md` מסומן |
 | 6 | **ליווי והטמעה** | מודד שימוש אמיתי מול ה-KPI, מתקן נקודות כאב, כותב הפקת לקחים | `06-lessons.md` |
@@ -120,7 +120,7 @@ Claude יוצר את `docs/project/STATUS.md`, מתחיל בשלב 1, ושואל
 ```text
 docs/project/
 ├── STATUS.md          current phase, approval gates, modules ready to build
-├── 01-brief.md        initiation, need translated, stakeholders, feasibility
+├── 01-brief.md        need translated, problems and benefits in numbers, full cost, feasibility
 ├── 02-spec.md         goals, KPIs, AI or not, gap analysis, HLD, modules, NFRs, SOW
 ├── 02-tech-spec.md    stack, components, data model, access rules, secrets, threats
 ├── decisions.md       open questions and decisions
@@ -131,9 +131,9 @@ docs/project/
 │   ├── automations.md schedule, approval and expiry, failures, kill switch
 │   └── content.md     messages, legal wording
 ├── changes.md         scope changes and their impact
-├── 03-work-plan.md    tasks, dependencies, milestones, critical path, sprints, risks
+├── 03-work-plan.md    working assumptions, tasks, milestones, critical path, sprints, risks
 ├── evals.md           AI evaluation set
-├── 04-test-plan.md    tests linked to each requirement, UAT, go-live threshold
+├── 04-test-plan.md    test frame, step-by-step scenarios, UAT, go-live threshold, Go / No Go
 ├── 05-go-live.md      migration, training, cutover, rollback, BCP
 └── 06-lessons.md      KPIs vs results, lessons learned
 ```

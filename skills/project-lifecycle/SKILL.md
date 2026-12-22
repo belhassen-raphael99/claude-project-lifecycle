@@ -51,15 +51,16 @@ Goal: at the end of this phase, the build only executes. Work from the whole to 
 
 1. **Prepare.** Meet the people who decide and the people who do the work. See the current work done, on site or by screen share, and collect the real files.
 2. **Initiation document.** Capture the need in the client's own words, then translate each need into what it becomes: process, data, screen, report, interface. Have the translation confirmed.
-3. **Stakeholders and key users.** Who decides, who uses it every day, who will test it.
-4. **Feasibility.** Are the schedule, goal and budget realistic? If not, say No Go and propose a reduced goal. Reference example: a promised 60% gain becomes 15 to 20% to start with.
+3. **Business case.** Follow every problem down to its cost in money, clients, growth or risk. Write the benefits as results for the organisation, never as functions of the system. Give the full cost, the client's own time included.
+4. **Stakeholders and key users.** Who decides, who uses it every day, who will test it.
+5. **Feasibility.** Are the schedule, goal and budget realistic? If not, say No Go and propose a reduced goal. Reference example: a promised 60% gain becomes 15 to 20% to start with.
 
 ### 1B. Decide: `02-spec.md`
 
 1. **SMART goals and KPIs.** Every goal is quantified and dated. The KPI is set now, not at the end.
 2. **Does it need AI?** For each need, classify it: deterministic automation, chatbot (answers), agent (acts through tools), or a human. Pick the simplest option that works.
 3. **Off-the-shelf or custom.** If an existing product covers 70 to 80% of the need, configure it and specify only the gaps (gap analysis, gaps under 20 to 25%). Otherwise, build.
-4. **HLD.** Main processes, list of modules with a short code each, roles, external systems.
+4. **HLD.** Main processes, list of modules with a short code each, roles, external systems. A module groups the processes of one business area; a single function is a feature, not a module.
 5. **Non-functional requirements.** Security, privacy, performance, availability, accessibility, languages, cost: each with a number or a named standard, tied to a precise action.
 6. **SOW.** What is included and, above all, what is not.
 
@@ -76,6 +77,7 @@ How to write it:
 
 - **Number every requirement** (`BIL-F1`, `BIL-R1`…) and keep the number for life: work plan and tests refer to it.
 - **One fixed form per rule**: "When <event>, the system…", "While <state>…", "If <problem>, then…". Every rule with a number has examples below, at and above the limit.
+- **One requirement, one behaviour.** A refusal case or a limit is an acceptance criterion of the requirement, not a new requirement. In steps, one action per step.
 - **One fact, one place**; everywhere else, use its ID. Tables, access rights and secrets: technical spec. Limits, timeouts and errors of an external system: its integration file. Delays, retries and approvals of a job: `automations.md`. Anything sent to a person, internal alerts and approval requests included, and texts shared by several screens: `content.md`. A text shown on one screen only: `screens.md`.
 - **Depth follows risk.** Detail everything the builder could otherwise invent: numbers, delays, states, errors, texts, permissions. Do not describe what is obvious or what the code will say better. A section that does not apply says "N/A" and why.
 
@@ -83,9 +85,9 @@ How to write it:
 
 ### 1E. Hunt the gaps
 
-For each module, reread as a builder who may not ask anything. Look for: vague words (fast, simple, some, if needed, etc.), missing numbers, states without an exit, reminders or approvals without an end, errors without a text, terms used in two senses, rules that contradict each other, data nobody fills in. For every date and every status, ask what happens when the date arrives and when nothing moves for too long: forgotten automations hide there. Log every gap as a question in `decisions.md`, however many there are.
+For each module, reread as a builder who may not ask anything. Look for: vague words (fast, simple, some, a few, if needed, etc.), missing numbers, states without an exit, reminders or approvals without an end, errors without a text, terms used in two senses, rules that contradict each other, data nobody fills in. For every date and every status, ask what happens when the date arrives and when nothing moves for too long: forgotten automations hide there. Log every gap as a question in `decisions.md`, however many there are.
 
-Then ask the user at most 5 of them per pass, one at a time, starting with those that change the most other answers (country and law, languages, roles, money), each with 2 to 4 options and your recommendation. Record the answer as a decision, update the spec, and run another pass until nothing is left.
+Then ask the user at most 5 of them per pass, one at a time, starting with those that change the most other answers (country and law, languages, roles, money), each with 2 to 4 options and your recommendation. When the answer is a number, say which single number you need, what it feeds, and give two or three reference points. Record the answer as a decision, update the spec, and run another pass until nothing is left.
 
 ### Definition of ready
 
@@ -101,13 +103,13 @@ A module is ready to build when every line is true:
 - [ ] No open question and no `ASSUMPTION` left for this module.
 - [ ] The user approved it, and the date is in `STATUS.md`.
 
-Gate: the client has read the spec, commented (plan at least two rounds) and approved it; every module of the first release is ready. The approved spec is then the reference for build, tests and any dispute over scope.
+Gate: the client has read the spec, commented (plan at least two rounds) and approved it, and the approved version is noted in `02-spec.md`; every module of the first release is ready. The approved spec is then the reference for build, tests and any dispute over scope.
 
 ## Phase 2: Build
 
 Deliverable: `docs/project/03-work-plan.md`, then the code.
 
-1. **Work plan.** Tasks, durations, dependencies, milestones and critical path. Flag the critical-path tasks: those are the ones to watch. Every task names the spec IDs it delivers and its success criterion. Score the risks and prepare the highest ones.
+1. **Work plan.** Write the working assumptions first: what the plan takes for granted, and what moves if it proves false. Then tasks in groups, each with start, end, effort, role and dependencies; milestones; the critical path and its total duration. Flag the critical-path tasks: those are the ones to watch. Every task names the spec IDs it delivers and its success criterion. Score the risks and prepare the highest ones.
 2. **Environments.** At least Development, QA and Production. Never test on production.
 3. **Sprints of 2 to 3 weeks**, each delivering one process that works end to end.
 4. **Ready before built.** Before starting a module, run the definition of ready again: answers, prices, versions and external systems may have changed since phase 1. If a line fails, do not start this module; list what is missing, and work on another one that is ready.
@@ -130,10 +132,12 @@ Deliverable: `docs/project/03-work-plan.md`, then the code.
 
 Deliverable: `docs/project/04-test-plan.md`.
 
-1. **Delivery tests**: we check every requirement in the spec, by its ID. A requirement without a test is not delivered. Each business rule is tested below, at and above its limit.
-2. **User acceptance tests (UAT)**: a checklist for the client, written in business language. Train the key users before they test.
-3. **Go-live threshold** set in advance: zero critical defects, minor defects under a set rate (for example 2 to 3%).
-4. **AI**: the evaluation set runs after every change of prompt, model or data. A regression blocks the release.
+1. **Frame**: tests are written from the approved version of the spec. Set the environment, the data, the severity scale and the stop rule before the first test.
+2. **Delivery tests**: we check every requirement in the spec, by its ID. A requirement without a test is not delivered. Each business rule is tested below, at and above its limit. Must features and risky rules get a step-by-step scenario: one action per step, exact expected result. Each non-functional test names its tool.
+3. **User acceptance tests (UAT)**: a checklist for the client, written in business language. Train the key users before they test.
+4. **Go-live threshold** set in advance: zero critical defects, minor defects under a set rate (for example 2 to 3%).
+5. **AI**: the evaluation set runs after every change of prompt, model or data. A regression blocks the release.
+6. **Release decision**: Go or No Go, written with the open defects accepted.
 
 Gate: UAT signed off by the client.
 
